@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- Wizard action -->
+    <record id="action_open_import_wizard" model="ir.actions.act_window">
+        <field name="name">Import SO Lines</field>
+        <field name="res_model">import.so.lines.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+
+    <!-- Inherit sale.order form -->
+    <record id="view_order_form_inherit_custom_agng" model="ir.ui.view">
+        <field name="name">sale.order.form.custom.agng</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.view_order_form"/>
+        <field name="arch" type="xml">
+
+            <!-- Add custom fields after partner_id -->
+            <field name="partner_id" position="after">
+                <field name="request_vendor_id" 
+                       options="{'no_create': True, 'no_open': True}"
+                       domain="[('supplier_rank', '>', 0)]"/>
+                <field name="contract_number"/>  <!-- ← CHANGED from no_kontrak -->
+                <field name="with_po"/>
+            </field>
+
+            <!-- Add Create PO button in header -->
+            <button name="action_confirm" position="before">
+                <button name="action_create_po"
+                        type="object"
+                        string="Create PO"
+                        class="oe_highlight"
+                        invisible="not with_po"/>
+            </button>
+
+            <!-- Add Import SO Lines button -->
+            <button name="action_confirm" position="after">
+                <button name="%(action_open_import_wizard)d"
+                        type="action"
+                        string="Import SO Lines"
+                        class="btn-secondary"
+                        invisible="state != 'draft'"/>
+            </button>
+
+            <!-- Add Purchase Orders tab after order_line page -->
+            <xpath expr="//page[@name='order_lines']" position="after">
+                <page string="Purchase Orders" name="purchase_orders">
+                    <field name="purchase_order_ids" 
+                           readonly="1"
+                           nolabel="1"/>
+                </page>
+            </xpath>
+
+        </field>
+    </record>
+
+</odoo>

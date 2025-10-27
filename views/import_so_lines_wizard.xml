@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- Wizard Form View -->
+    <record id="view_import_so_lines_wizard_form" model="ir.ui.view">
+        <field name="name">import.so.lines.wizard.form</field>
+        <field name="model">import.so.lines.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Import SO Lines from Excel">
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="sale_order_id" invisible="1"/>
+                            <field name="file_name" invisible="1"/>
+                        </group>
+                    </group>
+                    
+                    <group>
+                        <field name="file_data" filename="file_name" 
+                               widget="binary"/>
+                    </group>
+                    
+                    <notebook>
+                        <page string="Instructions" name="instructions">
+                            <div class="alert alert-info" role="alert">
+                                <h4>Format Excel:</h4>
+                                <ul>
+                                    <li><strong>Column A:</strong> Product Code (default_code)</li>
+                                    <li><strong>Column B:</strong> Quantity</li>
+                                    <li><strong>Column C:</strong> Unit Price (optional)</li>
+                                </ul>
+                                <p><strong>Note:</strong> First row is header, data starts from row 2</p>
+                            </div>
+                        </page>
+                    </notebook>
+                </sheet>
+                
+                <footer>
+                    <button name="action_import_lines" 
+                            string="Import" 
+                            type="object" 
+                            class="btn-primary"/>
+                    <button name="action_download_template" 
+                            string="Download Template" 
+                            type="object" 
+                            class="btn-secondary"/>
+                    <button string="Cancel" 
+                            class="btn-secondary" 
+                            special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+</odoo>
